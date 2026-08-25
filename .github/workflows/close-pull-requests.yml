@@ -1,0 +1,26 @@
+name: Close pull requests
+
+# This is a read-only workshop practice repository: pull requests are
+# closed automatically. Attendees work in their own forks.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      # Intentionally no checkout: pull_request_target runs with write
+      # permissions, so untrusted PR code must never be checked out here.
+      - name: Close pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr close "$PR_NUMBER" \
+            --repo "$REPO" \
+            --comment "Thanks for your interest! This is a read-only workshop practice repository, so pull requests are closed automatically. Please fork the repository and work on the tasks in your own fork."
