@@ -41,6 +41,14 @@
       <artifactId>h2</artifactId>
       <scope>runtime</scope>
     </dependency>
+    <!-- Spring Boot 4 modularized the H2 web console auto-configuration out of
+         spring-boot-autoconfigure into its own module. Without this,
+         spring.h2.console.enabled has no effect and /h2-console returns 404. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-h2console</artifactId>
+      <scope>runtime</scope>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
